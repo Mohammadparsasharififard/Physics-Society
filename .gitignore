@@ -1,34 +1,21 @@
-# Environment & Secret files
+# Environments & Secrets
 .env
-*.env
-.env.*
-!.env.example
+*.bak
+test_physics.db
+scratch/
 
-# Databases
-*.db
-backend/*.db
-
-# Logs and runtime data
-*.log
-data/uploads/*
-!data/uploads/.gitkeep
-data/logs/*
-!data/logs/.gitkeep
-
-# Local overrides
-compose.tailscale.yml
-docker-compose.override.yml
-powershell.cmd
-
-# Python cache and build
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-venv/
-env/
-.venv/
-
-# OS files
+# OS / Editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Uploads
+uploads/
+backend/uploads/
+
+# Keep pre-seeded DB and APK
+!physics_platform.db
+!downloads/
+!downloads/**

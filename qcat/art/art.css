@@ -1,0 +1,72 @@
+.qc-art {
+  --qc-ink: var(--ink, #191a18);
+  --qc-paper: var(--paper, #f1e8d8);
+  --qc-red: var(--signal, #a92323);
+  --qc-gold: var(--gold, #d8a438);
+  color: var(--qc-ink);
+  direction: ltr;
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block-end: 44px;
+}
+.qc-plate { position: relative; aspect-ratio: 600 / 378; }
+.qc-art svg { display: block; width: 100%; height: 100%; }
+.qc-measure { stroke: var(--qc-ink); opacity: .32; }
+.qc-disc, .qc-electron { fill: var(--qc-red); }
+.qc-electron-gold { fill: var(--qc-gold); }
+.qc-meridians { stroke: var(--qc-paper); opacity: .18; }
+.qc-ring-outside { stroke: var(--qc-red); }
+.qc-ring-inside { stroke: var(--qc-paper); }
+.qc-art .qc-walking-cat {
+  display: block;
+  position: absolute;
+  width: 61%;
+  max-width: none;
+  height: auto;
+  inset: auto auto 14% 16.6%;
+}
+.qc-film {
+  width: 100%;
+  max-width: none;
+  margin: -2.7% 0 2.5%;
+  position: relative;
+  transform: rotate(-2deg) scale(1.015);
+}
+.qc-film-base { fill: var(--qc-ink); }
+.qc-hole, .qc-frames { fill: var(--qc-paper); }
+.qc-diagram-dot { fill: var(--qc-ink); opacity: .19; }
+.qc-diagram { stroke: currentColor; }
+.qc-vector { stroke: var(--qc-red); }
+.qc-orbit-replay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: .2em .35em;
+  border: 0;
+  background: transparent;
+  color: var(--qc-ink);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.qc-orbit-replay[hidden] { display: none; }
+.qc-orbit-replay svg { width: 1.1em; height: 1.1em; }
+.qc-orbit-replay:hover { color: var(--qc-red); }
+.qc-orbit-replay:focus-visible { outline: 2px solid var(--qc-red); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .qc-art.is-revealing :is(.qc-ring-inside, .qc-ring-outside) {
+    stroke-dasharray: 1;
+    animation: qc-draw-orbit 1.22s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .qc-art.is-paused :is(.qc-ring-inside, .qc-ring-outside) { animation-play-state: paused; }
+}
+@keyframes qc-draw-orbit { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

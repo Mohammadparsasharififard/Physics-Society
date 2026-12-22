@@ -1,0 +1,80 @@
+/* Persian UI typeface — Dastkhat (SIL OFL 1.1, https://github.com/dastyar-io/dastkhat-font) */
+@font-face {
+  font-family: "QC Dastkhat";
+  src: url("./dastkhat-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "QC Dastkhat";
+  src: url("./dastkhat-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "QC Dastkhat";
+  src: url("./dastkhat-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Persian lesson & form text — Vazirmatn (SIL OFL 1.1) */
+@font-face {
+  font-family: "QC Vazirmatn";
+  src: url("./vazirmatn-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QC Vazirmatn";
+  src: url("./vazirmatn-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Persian display headings — Mikhak (SIL OFL 1.1) */
+@font-face {
+  font-family: "QC Mikhak";
+  src: url("./mikhak.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Latin display typeface for English titles (owner-supplied Avenir Next) */
+@font-face {
+  font-family: "QC Avenir Next";
+  src: url("./avenir-next-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "QC Avenir Next";
+  src: url("./avenir-next-demi.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Latin script accent for short English taglines (owner-supplied SignPainter) */
+@font-face {
+  font-family: "QC Sign Painter";
+  src: url("./sign-painter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --qc-font-ui: "QC Dastkhat", "QC Vazirmatn", Tahoma, sans-serif;
+  --qc-font-display: "QC Mikhak", "QC Dastkhat", "QC Vazirmatn", Tahoma, sans-serif;
+  --qc-font-latin: "QC Avenir Next", "Avenir Next", Arial, Helvetica, sans-serif;
+  --qc-font-script: "QC Sign Painter", "Segoe Script", cursive;
+}

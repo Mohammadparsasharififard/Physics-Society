@@ -1,0 +1,254 @@
+[
+  {
+    "id": "density",
+    "title": "چگالی، حجم جابه‌جاشده و شناوری ارشمیدس",
+    "grade": 7,
+    "category": "ماده و اندازه‌گیری",
+    "path": "/simulators/phet/density.php",
+    "name": "چگالی و شناوری",
+    "group": "گرما و ماده"
+  },
+  {
+    "id": "energy-skate",
+    "title": "پایستگی و تبدیل‌های انرژی مکانیکی (اسکیت‌پارک)",
+    "grade": 7,
+    "category": "کار و انرژی",
+    "path": "/simulators/phet/energy-skate-park.php",
+    "name": "پایستگی انرژی",
+    "group": "مکانیک"
+  },
+  {
+    "id": "energy-forms",
+    "title": "صورت‌های انرژی، دما و تعادل گرمایی",
+    "grade": 7,
+    "category": "گرما و ترمودینامیک",
+    "path": "/simulators/phet/energy-forms.php",
+    "name": "تبدیل انرژی و گرما",
+    "group": "گرما و ماده"
+  },
+  {
+    "id": "pendulum-lab",
+    "title": "آزمایشگاه آونگ ساده، زمان‌سنجی و شتاب گرانش",
+    "grade": 7,
+    "category": "اندازه‌گیری و نوسان",
+    "path": "/simulators/phet/pendulum-lab.php",
+    "name": "آونگ ساده",
+    "group": "مکانیک"
+  },
+  {
+    "id": "states-of-matter-basics",
+    "title": "حالت‌های ماده، جنبش مولکولی و گذار فاز",
+    "grade": 7,
+    "category": "ترمودینامیک و ماده",
+    "path": "/simulators/phet/states-of-matter-basics.php",
+    "name": "حالت‌های ماده",
+    "group": "گرما و ماده"
+  },
+  {
+    "id": "circuit-dc",
+    "title": "کیت ساخت مدارهای الکتریکی DC (قانون اهم و اتصالات سری/موازی)",
+    "grade": 8,
+    "category": "الکتریسیته جاری",
+    "path": "/simulators/phet/circuit-dc.php",
+    "name": "مدار الکتریکی DC",
+    "group": "الکتریسیته"
+  },
+  {
+    "id": "balloons-static",
+    "title": "الکتریسیته ساکن، بار الکتریکی و القای بار",
+    "grade": 8,
+    "category": "الکتریسیته ساکن",
+    "path": "/simulators/phet/balloons-static.php",
+    "name": "الکتریسیته ساکن",
+    "group": "الکتریسیته"
+  },
+  {
+    "id": "bending-light",
+    "title": "شکست نور، قانون اسنل و پاشندگی در منشور",
+    "grade": 8,
+    "category": "نور و اپتیک",
+    "path": "/simulators/phet/bending-light.php",
+    "name": "شکست نور",
+    "group": "نور"
+  },
+  {
+    "id": "geometric-optics",
+    "title": "نور هندسی، آینه‌ها و عدسی‌ها (تشکیل تصویر)",
+    "grade": 8,
+    "category": "نور و اپتیک",
+    "path": "/simulators/phet/geometric-optics.php",
+    "name": "نور هندسی",
+    "group": "نور"
+  },
+  {
+    "id": "faradays-law",
+    "title": "مغناطیس، خطوط میدان و القای الکترومغناطیسی فارادی",
+    "grade": 8,
+    "category": "مغناطیس و القا",
+    "path": "/simulators/phet/faradays-law.php",
+    "name": "القای فارادی",
+    "group": "الکتریسیته"
+  },
+  {
+    "id": "coulombs-law",
+    "title": "آزمایشگاه قانون کولن و نیروی الکتریکی",
+    "grade": 8,
+    "category": "الکتریسیته ساکن",
+    "path": "/simulators/phet/coulombs-law.php",
+    "name": "قانون کولن",
+    "group": "الکتریسیته"
+  },
+  {
+    "id": "charges-and-fields",
+    "title": "بارها، خطوط میدان الکتریکی و سطوح هم‌پتانسیل",
+    "grade": 8,
+    "category": "الکتریسیته و میدان‌ها",
+    "path": "/simulators/phet/charges-and-fields.php",
+    "name": "میدان الکتریکی",
+    "group": "الکتریسیته"
+  },
+  {
+    "id": "forces-motion",
+    "title": "نیرو، شتاب و قوانین نیوتون (دینامیک نیوتونی)",
+    "grade": 9,
+    "category": "حرکت و دینامیک",
+    "path": "/simulators/phet/forces-motion.php",
+    "name": "قوانین نیوتون",
+    "group": "مکانیک"
+  },
+  {
+    "id": "hookes-law",
+    "title": "قانون هوک، فنر کشسانی و انرژی پتانسیل کشسانی",
+    "grade": 9,
+    "category": "کشسانی و فنر",
+    "path": "/simulators/phet/hookes-law.php",
+    "name": "قانون هوک",
+    "group": "مکانیک"
+  },
+  {
+    "id": "masses-springs",
+    "title": "نوسانگر وزنه و فنر در گرانش‌های مختلف (زمین، ماه، مشتری)",
+    "grade": 9,
+    "category": "نوسان و ارتعاش",
+    "path": "/simulators/phet/masses-springs.php",
+    "name": "وزنه و فنر",
+    "group": "مکانیک"
+  },
+  {
+    "id": "under-pressure",
+    "title": "فشار در شاره‌ها، فشار جو و اصل پاسکال (هیدرولیک)",
+    "grade": 9,
+    "category": "فشار و شاره‌ها",
+    "path": "/simulators/phet/under-pressure.php",
+    "name": "فشار شاره‌ها",
+    "group": "مکانیک"
+  },
+  {
+    "id": "balancing-act",
+    "title": "اهرم‌ها، گشتاور نیرو و تعادل دورانی (ماشین‌های ساده)",
+    "grade": 9,
+    "category": "ماشین‌های ساده",
+    "path": "/simulators/phet/balancing-act.php",
+    "name": "اهرم و تعادل",
+    "group": "مکانیک"
+  },
+  {
+    "id": "wave-on-a-string",
+    "title": "امواج مکانیکی، صوت، بسامد و تشدید (طناب نوسانگر)",
+    "grade": 9,
+    "category": "امواج و ارتعاشات",
+    "path": "/simulators/phet/wave-on-a-string.php",
+    "name": "موج روی طناب",
+    "group": "امواج"
+  },
+  {
+    "id": "projectile-motion",
+    "title": "حرکت پرتابه‌ها، زاویه پرتاب و برد در گرانش‌های مختلف",
+    "grade": 9,
+    "category": "سینماتیک و دینامیک",
+    "path": "/simulators/phet/projectile-motion.php",
+    "name": "حرکت پرتابی",
+    "group": "مکانیک"
+  },
+  {
+    "id": "collision-lab",
+    "title": "برخوردها، پایستگی تکانه و انرژی جنبشی",
+    "grade": 9,
+    "category": "دینامیک و تکانه",
+    "path": "/simulators/phet/collision-lab.php",
+    "name": "برخورد و تکانه",
+    "group": "مکانیک"
+  },
+  {
+    "id": "motion-1d",
+    "title": "حرکت بر روی خط راست: نمودار مکان، سرعت و شتاب",
+    "grade": 9,
+    "category": "سینماتیک و نمودارهای حرکت",
+    "path": "/simulators/phet/kinematics-1d.php",
+    "name": "حرکت یک‌بعدی",
+    "group": "مکانیک"
+  },
+  {
+    "id": "calculus-grapher",
+    "title": "تحلیل نمودارهای حرکت، شیب و جابه‌جایی (سینماتیک)",
+    "grade": 9,
+    "category": "سینماتیک و نمودارهای حرکت",
+    "path": "/simulators/phet/calculus-grapher.php",
+    "name": "نمودارهای حرکت",
+    "group": "مکانیک"
+  },
+  {
+    "id": "vector-addition",
+    "title": "بردار جابه‌جایی، جمع برداری و مؤلفه‌ها (سینماتیک)",
+    "grade": 9,
+    "category": "سینماتیک و بردارها",
+    "path": "/simulators/phet/vector-addition.php",
+    "name": "جمع بردارها",
+    "group": "مکانیک"
+  },
+  {
+    "id": "gravity-and-orbits",
+    "title": "گرانش، مدارها و فضاپیما (منظومه شمسی)",
+    "grade": 9,
+    "category": "گرانش و فیزیک فضا",
+    "path": "/simulators/phet/gravity-and-orbits.php",
+    "name": "گرانش و مدارها",
+    "group": "نجوم"
+  },
+  {
+    "id": "my-solar-system",
+    "title": "کاوشگر منظومه شمسی و گرانش چندجرمی",
+    "grade": 9,
+    "category": "گرانش و فیزیک فضا",
+    "path": "/simulators/phet/my-solar-system.php",
+    "name": "منظومه شمسی",
+    "group": "نجوم"
+  },
+  {
+    "id": "gravity-force-lab-basics",
+    "title": "قانون گرانش عمومی نیوتون بین دو جرم آسمانی",
+    "grade": 9,
+    "category": "گرانش و فیزیک فضا",
+    "path": "/simulators/phet/gravity-force-lab-basics.php",
+    "name": "گرانش عمومی",
+    "group": "نجوم"
+  },
+  {
+    "id": "keplers-laws",
+    "title": "قوانین سه‌گانه کپلر در حرکت سیارات",
+    "grade": 9,
+    "category": "اخترفیزیک و نجوم",
+    "path": "/simulators/phet/keplers-laws.php",
+    "name": "قوانین کپلر",
+    "group": "نجوم"
+  },
+  {
+    "id": "blackbody-spectrum",
+    "title": "طیف تابش جسم سیاه و دمای ستارگان",
+    "grade": 8,
+    "category": "اخترفیزیک و اپتیک",
+    "path": "/simulators/phet/blackbody-spectrum.php",
+    "name": "تابش جسم سیاه",
+    "group": "نور"
+  }
+]

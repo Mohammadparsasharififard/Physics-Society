@@ -1,0 +1,27 @@
+feat: Quantum Cat V3 — unified release (Drive graphics + best of both repos)
+
+Unified, debugged and fully tested build of the Physics Society platform,
+based on the newest Quantum Cat V3 source from the association's archive
+(keep the Drive graphics) and the most complete of the two GitHub repos.
+
+Typography (per the owner's art direction):
+- Persian UI font: Dastkhat (OFL 1.1, dastyar.io/dastkhat-font)
+- English competition title "PARADOX": Avenir Next Bold/Demi
+- Short English tagline "Physics in Cinema": SignPainter HouseScript
+- Persian display (Mikhak) and lesson text (Vazirmatn) retained
+
+Fixes and hardening:
+- All 29 PhET simulator payloads now parse even with short_open_tag=On
+  (stray `<?xml`/`<?>` sequences neutralized; .htaccess hardening added)
+- Staging tooling adapted to the repo layout (serve.py, build-public.py,
+  check-account.py, provision-admin.py, browser-check.cjs)
+- V3 test suite rewritten for the current auth/event/learning/billing
+  surface: 50/50 PHP checks, 19/19 end-to-end HTTP checks, 54/54 browser
+  layout checks, full account + Paradox integration suites PASS
+- Distribution flags documented in .env.example; handouts (Junior +
+  Olympiad) and PhET bundles enabled for members
+- Docs rewritten for V3 (admin, student, architecture, deployment)
+
+Extras merged from the V2 repo: KaTeX fonts bundle and the signed APK.
+
+Previous FastAPI platform remains available in git history.

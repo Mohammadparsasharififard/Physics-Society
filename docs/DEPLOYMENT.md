@@ -1,168 +1,72 @@
-# راهنمای جامع استقرار روی سرور لینوکس (Linux VPS Deployment Guide)
-## انجمن علمی فیزیک دبیرستان استعدادهای درخشان شهید بهشتی ۲
+# راه‌اندازی و استقرار کوانتوم کات V3 (Deployment)
 
-این سند فرآیند گام‌به‌گام راه‌اندازی، پیکربندی امنیتی، اخذ گواهینامه SSL و فعال‌سازی نسخه‌برداری پشتیبان خودکار سامانه روی یک سرور مجازی لینوکس (VPS) را تشریح می‌کند.
-
----
-
-## ۱. مشخصات پیشنهادی سرور (Server Requirements)
-
-| قطعه | حداقل مشخصات (Minimum) | مشخصات پیشنهادی (Recommended) |
-| :--- | :--- | :--- |
-| **سیستم‌عامل** | Ubuntu 22.04 LTS / Debian 12 | Ubuntu 24.04 LTS |
-| **پردازنده (CPU)** | ۲ هسته (۲ vCPU) | ۴ هسته |
-| **حافظه رم (RAM)** | ۲ گیگابایت | ۴ گیگابایت (جهت اجرای روان دیتابیس و کش) |
-| **دیسک (Storage)** | ۲۰ گیگابایت SSD | ۴۰ گیگابایت NVMe |
-| **شبکه و پورت‌ها** | پورت‌های ۸۰ (HTTP) و ۴۴۳ (HTTPS) و ۲۲ (SSH) باز | آدرس IP ثابت اختصاصی |
+این نسخه برای استقرار روی میزبان PHP 8.2+ آماده است. دادهٔ `physics_platform.db` داخل ریپو فقط fixture آموزشی است و هرگز جای دادهٔ زنده را نمی‌گیرد.
 
 ---
 
-## ۲. آماده‌سازی اولیه سرور لینوکس
+## ۱. پیش‌نیازها
 
-پس از اتصال به سرور از طریق SSH:
+- PHP 8.2+ با افزونه‌های `pdo_sqlite`، `mbstring`، `fileinfo`، `openssl`، `session`
+- دیتابیس SQLite خصوصی (خارج از ریشهٔ وب) و پشتیبان معتبر
+- TLS (HTTPS) روی میزبان
 
-```bash
-# بروزرسانی مخازن لینوکس
-sudo apt update && sudo apt upgrade -y
+## ۲. اجرای آزمایشی محلی (staging)
 
-# نصب ابزارهای موردنیاز و داکر
-sudo apt install -y curl git ufw fail2ban ca-certificates apt-transport-https
-
-# نصب Docker و پلاگین Docker Compose
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-sudo usermod -aG docker $USER
-
-# پیکربندی دیوار آتشین (UFW Firewall)
-sudo ufw allow 22/tcp
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw enable
+```sh
+python3 staging/serve.py --php php --state "$HOME/qcat-staging"
+# http://127.0.0.1:8765/
+python3 staging/build-public.py     # پس از تغییر qcat/views یا سرصفحه
 ```
 
----
+ساخت مدیر آزمایشی: `staging/README.md`.
 
-## ۳. انتقال کدها و تنظیم متغیرهای محیطی
+## ۳. مهاجرت‌ها (روی کپی تأییدشده، در پنجرهٔ نگهداری)
 
-```bash
-# کلون کردن پروژه در مسیر /opt/physics-society
-cd /opt
-sudo git clone <آدرس_مخزن_گیت> physics-society
-cd physics-society
-
-# ایجاد فایل پیکربندی عملیاتی .env
-cp .env.example .env
-
-# ایجاد یک کلید امنیتی ۶۴ کاراکتری تصادفی
-openssl rand -hex 32
+```sh
+php staging/migrate-auth.php          # ستون‌های احراز هویت + جدول‌های پرداخت
+python3 migrations/paradox.py <db> apply --backup-dir <dir>   # جدول‌های رویداد پارادوکس
 ```
 
-فایل `.env` را با دستور `nano .env` ویرایش کرده و متغیرهای زیر را تنظیم نمایید:
-```ini
-ENVIRONMENT=production
-DEBUG=False
-SECRET_KEY=مقدار_تولید_شده_توسط_openssl
-POSTGRES_DB=physics_db
-POSTGRES_USER=physics_admin
-POSTGRES_PASSWORD=رمز_بسیار_قوی_پایگاه_داده_اینجا
-AI_PROVIDER=mock   # یا openai / deepseek / ollama
-AI_API_KEY=کلید_هوش_مصنوعی_شما
-```
+هر دو مهاجرت نسخهٔ بازگشت خودکار می‌سازند. برای بازگشت: `python3 migrations/paradox.py <db> rollback --backup-dir <dir>` و بازگرداندن snapshot احراز هویت.
 
----
+## ۴. پیکربندی
 
-## ۴. اجرای سرویس‌ها با Docker Compose
+مقادیر `.env.example` را از محیط PHP-FPM یا فایل خصوصی خارج از وب تأمین کنید:
 
-```bash
-cd /opt/physics-society/deploy
+| کلید | توضیح |
+|---|---|
+| `DATABASE_URL` | مسیر SQLite خصوصی، مثلاً `sqlite:////srv/qcat/physics.sqlite3` |
+| `UPLOAD_DIR` | پوشهٔ آپلود/رسیدها خارج از ریشهٔ وب |
+| `QCAT_PARADOX_POLICY` | مسیر فایل JSON سیاست رسمی ثبت‌نام (خالی = در انتظار) |
+| `QCAT_HANDOUT_DISTRIBUTION_APPROVED` | انتشار درسنامه‌های انجمن (پیش‌فرض: تأییدشده) |
+| `QCAT_PHET_DISTRIBUTION_APPROVED` | اجرای شبیه‌سازهای PhET (پیش‌فرض: تأییدشده) |
 
-# ساخت و راه‌اندازی کانتینرها در پس‌زمینه
-docker compose up -d --build
+## ۵. ریشهٔ وب
 
-# بررسی وضعیت کانتینرها (باید هر سه سرویس db, app, nginx در حالت Up یا healthy باشند)
-docker compose ps
-```
+**گزینهٔ پیشنهادی (امن‌ترین):** DocumentRoot را روی `public/` بگذارید. فقط `index.php` در آن است که `router.php` را صدا می‌زند؛ در Apache از همان `.htaccess` داخل `public/` استفاده می‌شود.
 
-برای تست سلامت سرویس از داخل سرور:
-```bash
-curl http://localhost/api/health
-```
-پاسخ دریافتی باید `{"status":"healthy","database_connected":true,...}` باشد.
+**گزینهٔ مستقیم:** اگر میزبان فقط خود پوشهٔ پروژه را می‌پذیرد، `.htaccess` ریشه همهٔ درخواست‌ها را به `router.php` می‌فرستد؛ قواعد مسیر همچنان اجباری است.
 
----
+برای Nginx + PHP-FPM الگوی `staging/nginx-location.conf.example` را با مسیرها و socket واقعی تطبیق دهید.
 
-## ۵. فعال‌سازی رایگان SSL با Let's Encrypt
+تأیید کنید: `display_errors` خاموش، فشرده‌سازی HTML/CSS/JS روشن، پاسخ‌های خصوصی (رسید/CSV/حساب) از کش عمومی مستثنا.
 
-برای فعال‌سازی HTTPS بر روی دامنه مدرسه (مثلاً `physics.beheshti2.ir`):
+## ۶. پس از انتشار
 
-```bash
-# اجرای اسکریپت خودکار با ذکر دامنه و ایمیل مسئول IT مدرسه
-bash init-letsencrypt.sh physics.beheshti2.ir admin@beheshti2.ir
-```
+1. سلامت مسیرهای عمومی: `/`، `/events`، `/paradox`، `/about`، `/library`، `/education`، `/lab`، `/account`
+2. ورود و خروج حساب آزمایشی؛ رد دسترسی دانش‌آموز به `/admin`
+3. دسترسی مستقیم به `physics_platform.db`، `backend/`، `.env` باید 404/ممنوع بدهد
+4. خروجی CSV مدیر و دریافت PDF درسنامه
+5. بررسی `staging/README.md` برای آزمون‌های یکپارچهٔ بیشتر
 
-این اسکریپت گواهی‌نامه ۴۰۹۶ بیتی RSA را از سرورهای Let's Encrypt دریافت کرده و در ولوم امن `physics_certbot_conf` قرار داده و Nginx را مجدداً لود می‌کند.
+## ۷. بازگشت (Rollback)
 
----
+1. سرویس را به نگهداری ببرید و نویسنده‌ها را متوقف کنید.
+2. snapshot خصوصی از وضعیت خطادار تهیه کنید.
+3. نسخهٔ برنامه، دیتابیس و فایل‌های خصوصی را هماهنگ بازگردانید؛ نشست‌های نسخهٔ قبل را باطل کنید.
+4. پس از `PRAGMA integrity_check`، `foreign_key_check` و مقایسهٔ شمار رکوردها، سرویس را باز کنید.
 
-## ۶. ایجاد حساب مدیر سامانه و بررسی محتوا در سرور
+## ۸. دسترسی به منابع با حق نشر
 
-پس از راه‌اندازی کانتینرها، حساب مدیر اولیه را مستقیماً از داخل کانتینر اپلیکیشن ایجاد نمایید:
-
-```bash
-docker compose exec app python -m app.cli create-admin \
-  --username admin \
-  --email admin@beheshti2.ir \
-  --fullname "مدیر سامانه فیزیک شهید بهشتی ۲"
-```
-
-تایید سلامت و پوشش ۳۶۰ سوال فیزیک:
-```bash
-docker compose exec app python -m app.cli validate-content
-```
-
----
-
-## ۷. زمان‌بندی پشتیبان‌گیری خودکار (Automated Cron Backup)
-
-جهت جلوگیری از هرگونه از دست رفتن داده‌ها، اسکریپت `deploy/backup.sh` به صورت خودکار از دیتابیس PostgreSQL و فایل‌های درسی دامپ گرفته، فشرده‌سازی کرده و نسخه‌های قدیمی‌تر از ۱۴ روز را حذف می‌کند.
-
-اسکریپت را به عنوان تسک زمان‌بندی‌شده روزانه در Cron لینوکس ثبت کنید:
-```bash
-# اعطای دسترسی اجرایی
-chmod +x /opt/physics-society/deploy/backup.sh
-chmod +x /opt/physics-society/deploy/restore.sh
-
-# باز کردن ویرایشگر کرون روت
-sudo crontab -e
-```
-خط زیر را برای اجرای هر شب ساعت ۰۳:۰۰ بامداد اضافه کنید:
-```cron
-0 3 * * * /opt/physics-society/deploy/backup.sh >> /var/log/physics_backup.log 2>&1
-```
-
-### بازیابی نسخه پشتیبان (Disaster Recovery):
-در صورت بروز نقص فنی یا نیاز به بازگردانی داده‌ها:
-```bash
-bash /opt/physics-society/deploy/restore.sh /var/backups/physics_platform/physics_backup_20261021_030000.tar.gz
-```
-
----
-
-## ۸. پایش، مشاهده لاگ‌ها و عیب‌یابی (Monitoring & Troubleshooting)
-
-- **مشاهده لاگ‌های زنده برنامه:**
-  ```bash
-  docker compose logs -f app
-  ```
-- **مشاهده لاگ‌های Nginx:**
-  ```bash
-  docker compose logs -f nginx
-  ```
-- **مشاهده وضعیت منابع مصرفی:**
-  ```bash
-  docker stats
-  ```
-- **راه‌اندازی مجدد سرویس پایتون:**
-  ```bash
-  docker compose restart app
-  ```
+- انتشار درسنامه‌های انجمن و اجرای PhET با متغیرهای محیطی کنترل می‌شود و می‌توان آن‌ها را بدون استقرار مجدد خاموش کرد.
+- PhET با مجوز CC BY-NC 4.0 و درج اعتبار در صفحهٔ آزمایش استفاده می‌شود؛ بازنشر مستقل بسته‌ها مجوز خاص خودش را می‌خواهد.

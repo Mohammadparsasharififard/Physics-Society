@@ -1,0 +1,15 @@
+# Prefer code/public as DocumentRoot. If a host maps source directly, route even existing files.
+Options -Indexes -MultiViews
+DirectoryIndex router.php
+RewriteEngine On
+RewriteRule ^router\.php$ - [END]
+RewriteRule ^ router.php [END,QSA]
+
+# Simulator payloads carry JS that contains "<?" sequences; never let the
+# legacy short open tag reinterpret them (PHP-FPM hosts ignore this block).
+<IfModule mod_php.c>
+  php_flag short_open_tag off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag short_open_tag off
+</IfModule>

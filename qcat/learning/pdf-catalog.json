@@ -1,0 +1,42 @@
+{
+  "g7_b1.pdf": {
+    "pages": 145,
+    "bytes": 11619772,
+    "sha256": "96805ac356efd8ce3a9cf80bf2bf288cca002aeff05e6f3fb0dee8348eb571b8"
+  },
+  "g7_b2.pdf": {
+    "pages": 88,
+    "bytes": 35984036,
+    "sha256": "a8db2483a090cf28e61f7a2dcd1111509f119fbd6191a950011665984fc18051"
+  },
+  "g8_b1.pdf": {
+    "pages": 153,
+    "bytes": 7885169,
+    "sha256": "c425b32700d7c6eff98e355b7f7345fd1d8d4c9aa52126e6b7d9416331063156"
+  },
+  "g8_b2.pdf": {
+    "pages": 142,
+    "bytes": 15373283,
+    "sha256": "5c56b7e2d34522c844bb27302ae5db2b5ed1a7a8255ef2a94441bfdb92e0177e"
+  },
+  "g9_b1.pdf": {
+    "pages": 185,
+    "bytes": 13877276,
+    "sha256": "40e34350caa1873174e24434c0b0af0866159b130f0515f6fb30c5edca8ebb03"
+  },
+  "g9_b2.pdf": {
+    "pages": 176,
+    "bytes": 4157886,
+    "sha256": "70f199e0614f7f129badcd281d29d6bdcba70909b47452f14b54baae4f403a4b"
+  },
+  "junior.pdf": {
+    "pages": 19,
+    "bytes": 10967183,
+    "sha256": "82912464fb17fda0ccbd0dc87de373582da3a24e87c9560da8c16d955d1d0682"
+  },
+  "olympiad.pdf": {
+    "pages": 19,
+    "bytes": 11197169,
+    "sha256": "a3dac245f4d37c95ba63ef83e66b820d65a67587611204bb3d7db81d817dc060"
+  }
+}

@@ -1,0 +1,12 @@
+# Include within the intended TLS server block. Adjust both paths for that host.
+# The directory contains only the front controller. PHP handles all static/private file decisions.
+root /srv/quantum-cat/code/public;
+location / {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME /srv/quantum-cat/code/public/index.php;
+    fastcgi_param SCRIPT_NAME /index.php;
+    fastcgi_param REQUEST_URI $request_uri;
+    fastcgi_param HTTPS on;
+    fastcgi_pass unix:/run/php/quantum-cat.sock;
+}
+

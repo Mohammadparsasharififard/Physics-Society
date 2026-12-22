@@ -1,0 +1,14 @@
+.qe{max-width:76rem;margin:clamp(2rem,6vw,5rem) auto;padding-inline:clamp(1rem,4vw,3rem);color:var(--ink);line-height:1.85}
+.qe h1{font-size:clamp(2.4rem,6vw,4.9rem);line-height:1.28;margin:.35em 0 .6em}.qe h2{line-height:1.5;font-size:clamp(1.25rem,2.8vw,1.75rem);margin:0 0 .5rem}
+.qe p{max-width:64ch}.qe-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.qe-main,.qe-facts,.qe-tools{border-top:2px solid var(--ink);padding-block:1.3rem}.qe-facts{padding:1.25rem;background:var(--paper)}
+.qe-details{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1rem}.qe-details dd{margin:0;overflow-wrap:anywhere}.qe .qe-details dt,.qe small{color:var(--muted)}
+.qe a{text-underline-offset:.25em}.qe .qe-button,.qe button{display:inline-flex;align-items:center;justify-content:center;padding:.55rem 1.2rem;min-height:44px;color:var(--surface);background:var(--signal);border:0;font:inherit;cursor:pointer}
+.qe-form,.qe-filter label,.qe-form label{display:grid;gap:.4rem}.qe-form{gap:1rem;max-width:36rem;justify-items:start}.qe-form label{min-width:0;width:100%}
+.qe input:not([type=checkbox],[type=hidden]){min-width:0;width:100%;padding:.6rem .7rem;min-height:44px;box-sizing:border-box;font:inherit;color:inherit;border:1px solid var(--muted);background:var(--surface)}
+.qe-form .qe-check{display:flex;align-items:center;gap:.6rem;min-height:44px}.qe input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--signal)}.qe-terms{white-space:pre-line}
+.qe-tabs,.qe-filter,.qe-tools{display:flex;gap:.75rem 1.2rem;align-items:end;flex-wrap:wrap}.qe-tabs{border-bottom:1px solid var(--border);margin-block:1rem 2rem}
+.qe-tabs a,.qe-entry summary,.qe-tools summary{min-height:44px;display:inline-flex;gap:.8rem;align-items:center}.qe-tabs [aria-current=page]{color:var(--signal);border-bottom:2px solid currentColor}
+.qe-entry,.qe-tools details{border-block-start:1px solid var(--border);padding-block:.4rem}.qe summary{cursor:pointer}.qe summary:before{content:'+';font:1.2rem monospace}.qe details[open]>summary:before{content:'−'}
+.qe-error,.qe-status{border-inline-start:3px solid var(--signal);padding:.65rem 1rem;background:var(--paper)}.qe-filter label{flex:1 1 8rem}.qe :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media(max-width:44rem){.qe-columns{grid-template-columns:1fr}.qe-filter{display:grid;grid-template-columns:1fr}.qe-details{grid-template-columns:1fr}.qe-details dd{margin-bottom:.4rem}}
