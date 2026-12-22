@@ -30,8 +30,9 @@ function learnCan(?array $user, string $tier): bool
     return $user !== null && Auth::TIER_LEVELS[Auth::getEffectiveTier($user)] >= Auth::TIER_LEVELS[$tier];
 }
 
-function learnGradeAllowed(array $user, int $gradeId): bool
+function learnGradeAllowed(?array $user, int $gradeId): bool
 {
+    if ($user === null) return true; // content pages decide separately whether login is required
     return $user['role'] !== 'student' || empty($user['grade_id']) || (int)$user['grade_id'] === $gradeId;
 }
 
@@ -64,4 +65,65 @@ function learnGate(?array $user, string $tier): void
 {
     $level = $tier === 'LAB_100' ? 'آزمایشگاه کامل' : 'عضویت پایه';
     echo '<aside class="learn-note"><p>' . ($user ? 'این منبع به دسترسی «' . $level . '» نیاز دارد.' : 'برای مشاهدهٔ این منبع، وارد حساب انجمن شوید.') . '</p><a href="/account">حساب کاربری</a></aside>';
+}
+
+/** Interactive handout curriculum (units, cards, quizzes) extracted from the PDFs. */
+function learnHandoutData(string $key): ?array
+{
+    static $all = null;
+    $all ??= json_decode(file_get_contents(__DIR__ . '/handout-lessons.json'), true, 16, JSON_THROW_ON_ERROR);
+    return $all[$key] ?? null;
+}
+
+/** The XP level a user holds for a given XP total (levels table is authoritative). */
+function learnLevelFor(int $xp): array
+{
+    $row = DB::fetchOne('SELECT level_number, title_fa, badge_icon FROM levels WHERE min_xp <= :xp ORDER BY min_xp DESC LIMIT 1', ['xp' => $xp]);
+    return $row ?: ['level_number' => 1, 'title_fa' => 'دانش‌پژوه مقدماتی', 'badge_icon' => 'seedling'];
+}
+
+/** Record one activity for today and return the current streak length in days. */
+function learnTouchStreak(int $userId): int
+{
+    $today = date('Y-m-d');
+    DB::execute('INSERT INTO learning_streaks (user_id, activity_date, activity_count) VALUES (:uid, :day, 1)
+        ON CONFLICT(user_id, activity_date) DO UPDATE SET activity_count = learning_streaks.activity_count + 1',
+        ['uid' => $userId, 'day' => $today]);
+    $streak = 0;
+    for ($i = 0; $i < 400; $i++) {
+        $day = date('Y-m-d', strtotime("-$i day"));
+        $has = DB::fetchOne('SELECT id FROM learning_streaks WHERE user_id=:uid AND activity_date=:day', ['uid'=>$userId,'day'=>$day]);
+        if (!$has) break;
+        $streak++;
+    }
+    if ($streak === 0) { // activity later today already? impossible path, but keep safe
+        $streak = 1;
+    }
+    DB::execute('UPDATE student_profiles SET current_streak = MAX(current_streak, :s), max_streak = MAX(max_streak, :s), updated_at = CURRENT_TIMESTAMP WHERE user_id = :uid',
+        ['s' => $streak, 'uid' => $userId]);
+    return $streak;
+}
+
+/** Award XP, refresh the profile totals/level, and touch today's streak. Returns [xp, streak, level]. */
+function learnAwardXp(int $userId, int $amount, string $activityType, string $referenceId, string $description): array
+{
+    // One XP row per user/activity/reference: repeating the same lesson on the
+    // same day never stacks (the unique index keeps the higher amount).
+    $before = DB::fetchColumn('SELECT amount FROM xp_transactions WHERE user_id=:u AND activity_type=:t AND reference_id=:r',
+        ['u'=>$userId,'t'=>$activityType,'r'=>$referenceId]);
+    $storedBefore = (int)($before === false || $before === null ? 0 : $before);
+    DB::execute('INSERT INTO xp_transactions (user_id, amount, activity_type, reference_id, description_fa, created_at)
+            VALUES (:uid, :amount, :type, :ref, :note, CURRENT_TIMESTAMP)
+            ON CONFLICT(user_id, activity_type, reference_id)
+            DO UPDATE SET amount = MAX(xp_transactions.amount, excluded.amount)',
+        ['uid'=>$userId, 'amount'=>$amount, 'type'=>$activityType,
+         'ref'=>$referenceId, 'note'=>mb_substr($description, 0, 180)]);
+    // What this attempt actually added (0 when the day's XP was already earned or higher).
+    $xp = max(0, min($amount, $amount - $storedBefore));
+    $total = (int)DB::fetchColumn('SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id = :uid', ['uid' => $userId]);
+    $level = learnLevelFor($total);
+    $streak = learnTouchStreak($userId);
+    DB::execute('UPDATE student_profiles SET total_xp = :xp, current_level = :lv, updated_at = CURRENT_TIMESTAMP WHERE user_id = :uid',
+        ['xp'=>$total, 'lv'=>$level['level_number'], 'uid'=>$userId]);
+    return [$xp, $streak, $level + ['xp_total' => $total]];
 }

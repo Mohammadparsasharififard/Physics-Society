@@ -3,7 +3,10 @@ $grade = learnParam('grade'); $type = learnParam('type'); $q = learnNormalize(le
 $rows = [];
 $pdfIndex = json_decode(file_get_contents(__DIR__ . '/pdf-catalog.json'),true,10,JSON_THROW_ON_ERROR);
 foreach (learnHandouts() as $key=>$h) {
-    $rows[] = ['type'=>'handout','grade'=>'','title'=>$h['title'],'meta'=>$h['level'].' · '.learnDigits($pdfIndex[$key.'.pdf']['pages']).' صفحه','cover'=>$h['cover'],'href'=>learnDistributionApproved('association') ? '/learn-file?handout='.$key : null];
+    // The interactive Duolingo-style lesson is always offered; the PDF is a direct second link.
+    $rows[] = ['type'=>'handout','grade'=>'','title'=>$h['title'],'meta'=>$h['level'].' · '.learnDigits($pdfIndex[$key.'.pdf']['pages']).' صفحه · آموزش تعاملی + PDF',
+        'cover'=>$h['cover'],'href'=>'/education?handout='.$key,
+        'direct'=>learnDistributionApproved('association') ? '/learn-file?handout='.$key.'&dl=1' : null];
 }
 foreach (DB::fetchAll('SELECT b.id,b.title_fa,b.grade_id,g.number,t.stored_path FROM books b JOIN grades g ON g.id=b.grade_id LEFT JOIN textbook_sources t ON t.book_id=b.id ORDER BY g.number,b.id') as $book) {
     $name = learnBookFile($book);
@@ -35,8 +38,12 @@ $filtered=array_filter($rows, static fn($r)=>($type==='' || $r['type']===$type) 
 <?php foreach ($filtered as $r): ?>
 <li><?php if ($r['cover']): ?><img loading="lazy" width="100" height="137" alt="" src="/qcat/learning/covers/<?= learnText($r['cover']) ?>"><?php endif; ?>
 <div><small><?= learnText($r['meta']) ?></small><h3><?= learnText($r['title']) ?></h3>
-<?php if ($r['href']): ?><a href="<?= learnText($r['href']) ?>"><?= $r['type']==='supplement'?'دریافت فایل':'مطالعهٔ PDF' ?></a>
-<?php elseif ($r['type']==='handout'): ?><span>دسترسی به PDF پس از تأیید مجوز انتشار فعال می‌شود.</span>
+<?php if ($r['type']==='handout'): ?>
+  <a href="<?= learnText($r['href']) ?>">آموزش تعاملی (دولینگو)</a>
+  <?php if (!empty($r['direct'])): ?> · <a href="<?= learnText($r['direct']) ?>">دریافت مستقیم PDF</a>
+  <?php else: ?><span>دریافت PDF پس از تأیید مجوز انتشار فعال می‌شود.</span><?php endif; ?>
+<?php elseif ($r['href']): ?><a href="<?= learnText($r['href']) ?>"><?= $r['type']==='supplement'?'دریافت فایل':'مطالعهٔ PDF' ?></a>
 <?php elseif ($r['type']==='book'): ?><a href="/account"><?= $learnUser?'مشاهدهٔ دسترسی حساب':'ورود برای مطالعه' ?></a>
 <?php else: ?><span>فایل تأییدشده در دسترس نیست.</span><?php endif; ?></div></li>
 <?php endforeach; ?></ul>
+<aside class="learn-note"><h2>یادگیری کتاب‌ها به سبک دولینگو</h2><p>فصل‌ها و درس‌های فیزیک پایه‌های هفتم تا نهم را قدم‌به‌قدم با امتیاز، قلب و روزهای پیوستهٔ تمرین دنبال کنید.</p><a href="/education">شروع مسیر یادگیری</a></aside>

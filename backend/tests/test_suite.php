@@ -46,8 +46,9 @@ if (str_starts_with((string) getenv('DATABASE_URL'), 'sqlite:')) {
         admin_note TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL, reviewed_at DATETIME, reviewed_by INTEGER)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS system_settings (setting_key TEXT PRIMARY KEY, setting_value TEXT NOT NULL, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS qcat_auth_limits (bucket TEXT PRIMARY KEY, since INTEGER NOT NULL, attempts INTEGER NOT NULL)');
-    // paradox event migration (migrations/paradox.sql parity)
-    $pdo->exec((string) file_get_contents($root . '/migrations/paradox.sql'));
+    // Paradox event tables + membership columns (migrations/apply_local.php parity, idempotent).
+    require_once $root . '/migrations/apply_local.php';
+    qcatAlignSchema($pdo);
 }
 
 require_once $root . '/backend/config.php';

@@ -14,7 +14,7 @@ if (mathRoot && window.katex) {
       const box = document.createElement('bdi');
       box.dir = 'ltr';
       try {
-        katex.render(match[2], box, {output: 'mathml', displayMode: match[1] === '$$', trust: false});
+        katex.render(match[2], box, {output: 'mathml', displayMode: match[1] === '$$', trust: false, strict: false});
       } catch {
         box.textContent = match[2];
       }

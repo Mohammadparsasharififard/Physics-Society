@@ -67,7 +67,8 @@ if (isset(learnHandouts()[$key])) {
     if ($name) $file = dirname(__DIR__, 2) . '/data/textbooks/' . $name;
 }
 if (!$file || !is_file($file)) { http_response_code(404); return; }
+$asAttachment = learnParam('dl') !== '';
 header('Content-Type: application/pdf');
-header('Content-Disposition: inline; filename="' . basename($file) . '"');
+header('Content-Disposition: ' . ($asAttachment ? 'attachment' : 'inline') . '; filename="' . basename($file) . '"');
 header('Content-Length: ' . filesize($file));
 if ($_SERVER['REQUEST_METHOD'] !== 'HEAD') readfile($file);
