@@ -17,3 +17,6 @@ downloads/* linguist-vendored
 .github/* linguist-vendored
 *.yml linguist-vendored
 *.yaml linguist-vendored
+
+# Windows batch files must keep CRLF endings
+*.bat text eol=crlf
