@@ -50,6 +50,9 @@ function learnSimTier(string $id): string
 function learnHandouts(): array
 {
     return [
+        'dey7'=>['title'=>'درسنامهٔ دی‌ماه · فیزیک هفتم', 'level'=>'Grade 7', 'cover'=>'dey7.webp'],
+        'dey8'=>['title'=>'درسنامهٔ دی‌ماه · فیزیک هشتم (الکتریسیته)', 'level'=>'Grade 8', 'cover'=>'dey8.webp'],
+        'dey9'=>['title'=>'درسنامهٔ دی‌ماه · فیزیک نهم (حرکت‌شناسی و نیرو)', 'level'=>'Grade 9', 'cover'=>'dey9.webp'],
         'junior'=>['title'=>'درسنامهٔ پارادوکس · مقدماتی', 'level'=>'Junior', 'cover'=>'junior-p1.webp'],
         'olympiad'=>['title'=>'درسنامهٔ پارادوکس · المپیاد', 'level'=>'Olympiad', 'cover'=>'olympiad-p1.webp']
     ];

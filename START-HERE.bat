@@ -55,6 +55,17 @@ echo [1/3] Using PHP: !PHP_EXE!
 "!PHP_EXE!" -v | findstr /R "^PHP" 
 
 rem ------------------------------------------------------------------
+rem 1b) Hardening: stale machine-wide environment variables must never
+rem     override the project .env (a foreign DATABASE_URL breaks the app).
+rem ------------------------------------------------------------------
+set "DATABASE_URL="
+set "UPLOAD_DIR="
+set "SECRET_KEY="
+set "APP_ENV="
+set "QCAT_HANDOUT_DISTRIBUTION_APPROVED="
+set "QCAT_PHET_DISTRIBUTION_APPROVED="
+
+rem ------------------------------------------------------------------
 rem 2) Build: provision private environment + database + self-check
 rem ------------------------------------------------------------------
 echo.

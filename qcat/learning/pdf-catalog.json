@@ -38,5 +38,20 @@
     "pages": 19,
     "bytes": 11197169,
     "sha256": "a3dac245f4d37c95ba63ef83e66b820d65a67587611204bb3d7db81d817dc060"
+  },
+  "dey7.pdf": {
+    "pages": 69,
+    "bytes": 7227497,
+    "sha256": "1820c36d2f040d83264ad5dd6d684f1bc0331dc92524029d8314e79fa7c67197"
+  },
+  "dey8.pdf": {
+    "pages": 47,
+    "bytes": 4817882,
+    "sha256": "ea99b1bec4323c278d430710210263f0b8b34e5842979a6f6342a51ea8e4c98b"
+  },
+  "dey9.pdf": {
+    "pages": 29,
+    "bytes": 734570,
+    "sha256": "307c1541a4bbd7a4f20a5334f7466c9faeac25d2a7be984f72eb72662a838c60"
   }
 }
